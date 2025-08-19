@@ -2,15 +2,33 @@ import {
   Box,
   Typography,
   IconButton,
-  Grid,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import { Instagram, Facebook, WhatsApp } from "@mui/icons-material";
 
 const Footer = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const socialLinks = [
+    {
+      icon: <Instagram />,
+      href: "https://instagram.com/prooticalab",
+      hoverColor: "#E1306C",
+    },
+    {
+      icon: <Facebook />,
+      href: "https://facebook.com/prooticalab",
+      hoverColor: "#1877F2",
+    },
+    {
+      icon: <WhatsApp />,
+      href: "https://wa.me/5511999999999",
+      hoverColor: "#25D366",
+    },
+  ];
 
   return (
     <Box
@@ -32,7 +50,7 @@ const Footer = () => {
         sx={{ textAlign: isMobile ? "center" : "left" }}
       >
         {/* Left Side: Company Info */}
-        <Grid item xs={12} sm={6}>
+        <Grid size={{ xs: 12, sm: 6 }}>
           <Typography variant="body2" color="text.secondary">
             © {new Date().getFullYear()} Pró-ótica Produtos Ópticos. Todos os
             direitos reservados.
@@ -41,56 +59,29 @@ const Footer = () => {
 
         {/* Right Side: Social Links */}
         <Grid
-          item
-          xs={12}
-          sm={6}
+          size={{ xs: 12, sm: 6 }}
           sx={{
             display: "flex",
             justifyContent: isMobile ? "center" : "flex-end",
             gap: 1,
           }}
         >
-          <Box>
+          {socialLinks.map(({ icon, href, hoverColor }, index) => (
             <IconButton
+              key={index}
               component="a"
-              href="https://instagram.com/prooticalab"
-              target="_blank"
-              rel="noopener"
-              sx={{
-                color: "#555", // default icon color
-                "&:hover": { color: "#E1306C" }, // Instagram pink
-                transition: "color 0.3s",
-              }}
-            >
-              <Instagram />
-            </IconButton>
-            <IconButton
-              component="a"
-              href="https://facebook.com/prooticalab"
-              target="_blank"
-              rel="noopener"
-              sx={{
-                color: "#555", // default icon color
-                "&:hover": { color: "#1877F2" }, // Facebook blue
-                transition: "color 0.3s",
-              }}
-            >
-              <Facebook />
-            </IconButton>
-            <IconButton
-              component="a"
-              href="https://wa.me/5511999999999" // replace with your WhatsApp number
+              href={href}
               target="_blank"
               rel="noopener"
               sx={{
                 color: "#555",
-                "&:hover": { color: "#25D366" }, // WhatsApp green
+                "&:hover": { color: hoverColor },
                 transition: "color 0.3s",
               }}
             >
-              <WhatsApp />
+              {icon}
             </IconButton>
-          </Box>
+          ))}
         </Grid>
       </Grid>
     </Box>
