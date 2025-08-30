@@ -1,117 +1,216 @@
-import React, { useState, useEffect } from "react";
-import { Box, Typography, Stack, Paper, Fade } from "@mui/material";
+import React from "react";
+import { Box, Typography } from "@mui/material";
+import Slider from "react-slick";
 
-import LentesProX from "../assets/lentes-pro-x.png";
-import SteelBlue from "../assets/steel-blue.png";
-import SteelGreen from "../assets/steel-green.png";
+import ProXDigital from "../assets/pro-x-digital-1080x1080.png";
+import ProXKid from "../assets/pro-x-kid-1080x1080.png";
+import ProXPrecision from "../assets/pro-x-precision-1080x1080.png";
+
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 const Hero: React.FC = () => {
-  const logos = [LentesProX, SteelBlue, SteelGreen];
-  const [visibleLogos, setVisibleLogos] = useState([false, false, false]);
-  const [textVisible, setTextVisible] = useState(false);
-
-  useEffect(() => {
-    logos.forEach((_, index) => {
-      setTimeout(() => {
-        setVisibleLogos((prev) => {
-          const newState = [...prev];
-          newState[index] = true;
-          return newState;
-        });
-      }, index * 500); // 0ms, 500ms, 1000ms delay
-    });
-
-    // Show text slightly before logos start appearing
-    setTimeout(() => {
-      setTextVisible(true);
-    }, 200); // Slight delay for elegance
-  }, []);
-
-  // Randomized floating parameters per logo
-  const floatConfigs = [
-    { duration: 3, delay: 0 },
-    { duration: 3.5, delay: 0.2 },
-    { duration: 4, delay: 0.4 },
+  // Slide data with content for each image
+  const slideData = [
+    {
+      image: ProXDigital,
+      title: "PROTEÇÃO PARA OS OLHOS NA ERA DIGITAL",
+      subtitle: "Tecnologia avançada que protege sua visão durante o uso prolongado de dispositivos digitais",
+    },
+    {
+      image: ProXKid,
+      title: "O FUTURO DELES MERECE UM OLHAR PROTEGIDO",
+      subtitle: "Lentes especialmente desenvolvidas para proteger a visão das crianças no mundo digital",
+    },
+    {
+      image: ProXPrecision,
+      title: "PRECISÃO QUE SE VÊ NO DETALHE!",
+      subtitle: "Tecnologia de ponta que oferece clareza excepcional e proteção premium para seus olhos",
+    }
   ];
+
+  // Carousel config
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 800,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 5000, // Increased for better readability
+    cssEase: "ease-in-out",
+    arrows: false,
+  };
 
   return (
     <Box
       id="hero"
       sx={{
-        minHeight: { xs: "50dvh", sm: "80dvh" },
+        width: "100%",
+        overflow: "hidden",
         display: "flex",
-        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        px: 4,
-        bgcolor: "#E3F2FD"
+        transition: "background 0.8s ease-in-out",
+        pb: { xs: 2, sm: 3, md: 4 },
       }}
     >
-      {/* Text above logos */}
-      <Fade in={textVisible} timeout={800}>
-        <Typography
-          variant="h4"
-          sx={{
-            textAlign: "center",
-            fontWeight: "light",
-          }}
-        >
-          Nossas marcas registradas
-        </Typography>
-      </Fade>
-
-      {/* Logos */}
-      <Stack
-        direction="row"
-        spacing={{ xs: 2, sm: 4, md: 6 }} // smaller spacing on very small screens
-        alignItems="center"
-        justifyContent="center"
-        flexWrap={"wrap"}
-        sx={{ my: { xs: 3, sm: 6 } }} // vertical margin for spacing on mobile
-      >
-        {logos.map((logo, index) => (
-          <Fade key={index} in={visibleLogos[index]} timeout={600}>
-            <Paper
-              elevation={3}
-              sx={{
-                borderRadius: "50%",
-                width: { xs: 80, sm: 100 }, // smaller size on mobile
-                height: { xs: 80, sm: 100 },
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                overflow: "hidden",
-                transition: "transform 0.3s, box-shadow 0.3s",
-                "&:hover": {
-                  transform: "scale(1.1)",
-                  boxShadow: 6,
-                },
-                animation: visibleLogos[index]
-                  ? `float ${floatConfigs[index].duration}s ease-in-out ${floatConfigs[index].delay}s infinite`
-                  : "none",
-              }}
-            >
+      {/* Carousel */}
+      <Box sx={{ width: "100%" }}>
+        <Slider {...settings}>
+          {slideData.map((slide, i) => (
+            <Box key={i}>
+              {/* 16:9 Banner Container - No border radius or box shadow */}
               <Box
-                component="img"
-                src={logo}
-                alt={`Logo ${index + 1}`}
-                sx={{ width: "70%", height: "70%", objectFit: "contain" }}
-              />
-            </Paper>
-          </Fade>
-        ))}
-      </Stack>
+                sx={{
+                  width: "100%",
+                  aspectRatio: "16/9",
+                  position: "relative",
+                  overflow: "hidden",
+                  height: { xs: "70dvh", sm: "80dvh", md: "90dvh" },
+                }}
+              >
+                {/* Blurred Background Image */}
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    backgroundImage: `url(${slide.image})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    filter: "blur(15px) brightness(0.3)",
+                    transform: "scale(1.1)",
+                    width: "100vw",
+                  }}
+                />
 
-      {/* Floating animation keyframes */}
-      <style>
-        {`
-          @keyframes float {
-            0% { transform: translateY(20px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(20px); }
-          }
-        `}
-      </style>
+                {/* Gradient Overlay */}
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    background: `linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%)`,
+                  }}
+                />
+
+                {/* Content Container */}
+                <Box
+                  sx={{
+                    position: "relative",
+                    height: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    zIndex: 2,
+                  }}
+                >
+                  {/* Left Side - Text Content */}
+                  <Box
+                    sx={{
+                      flex: 1,
+                      px: { xs: 3, sm: 4, md: 6, lg: 8 },
+                      maxWidth: { xs: "100%", md: "55%" },
+                    }}
+                  >
+                    <Typography
+                      variant="h2"
+                      sx={{
+                        color: "white",
+                        fontWeight: "bold",
+                        fontSize: { xs: "1.5rem", sm: "2rem", md: "2.5rem", lg: "3rem" },
+                        lineHeight: 1.2,
+                        mb: 2,
+                        textShadow: "2px 2px 4px rgba(0,0,0,0.7)",
+                      }}
+                    >
+                      {slide.title}
+                    </Typography>
+                    
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        color: "rgba(255,255,255,0.9)",
+                        fontSize: { xs: "0.9rem", sm: "1rem", md: "1.1rem" },
+                        mb: 3,
+                        textShadow: "1px 1px 2px rgba(0,0,0,0.7)",
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {slide.subtitle}
+                    </Typography>
+                  </Box>
+
+                  {/* Right Side - Main Image */}
+                  <Box
+                    sx={{
+                      flex: 1,
+                      height: "100%",
+                      display: { xs: "none", md: "flex" },
+                      alignItems: "center",
+                      justifyContent: "center",
+                      pr: { md: 4, lg: 6 },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        position: "relative",
+                        height: "85%",
+                        maxWidth: "400px",
+                        width: "100%",
+                      }}
+                    >
+                      <Box
+                        component="img"
+                        src={slide.image}
+                        alt={slide.title}
+                        sx={{
+                          height: "100%",
+                          width: "100%",
+                          objectFit: "contain",
+                          filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.4))",
+                          transition: "transform 0.3s ease",
+                          "&:hover": {
+                            transform: "scale(1.02)",
+                          },
+                        }}
+                      />
+                    </Box>
+                  </Box>
+                </Box>
+
+                {/* Mobile Image Overlay */}
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: 0,
+                    right: 0,
+                    width: "40%",
+                    height: "100%",
+                    display: { xs: "block", md: "none" },
+                    opacity: 0.3,
+                  }}
+                >
+                  <Box
+                    component="img"
+                    src={slide.image}
+                    alt={slide.title}
+                    sx={{
+                      height: "100%",
+                      width: "100%",
+                      objectFit: "contain",
+                    }}
+                  />
+                </Box>
+              </Box>
+            </Box>
+          ))}
+        </Slider>
+      </Box>
     </Box>
   );
 };

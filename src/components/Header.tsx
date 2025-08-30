@@ -31,7 +31,7 @@ const Header: React.FC = () => {
 
   const navLinks = [
     { label: "Quem somos", id: "who-we-are" },
-    { label: "Atendimento", id: "contact-us" },
+    { label: "Contato", id: "contact-us" },
   ];
 
   return (
@@ -56,7 +56,7 @@ const Header: React.FC = () => {
             <img
               src="/logo-pro-otica.png"
               alt="Pró-ótica Logo"
-              style={{ height: 50, width: "auto" }}
+              style={{ height: 70, width: "auto" }}
             />
           </Box>
           {/* Desktop Nav */}
@@ -68,7 +68,7 @@ const Header: React.FC = () => {
                   onClick={() => handleScroll(link.id)}
                   sx={{
                     fontWeight: 600,
-                    fontSize: ".9rem",
+                    fontSize: "1.2rem",
                     textTransform: "none",
                     border: "none",
                     outline: "none",
@@ -95,6 +95,7 @@ const Header: React.FC = () => {
                   ml: 2,
                   textTransform: "none",
                   fontWeight: 600,
+                  fontSize: "1rem",
                   bgcolor: theme.palette.secondary.main,
                   color: "#fff",
                   "&:hover": {
@@ -132,7 +133,7 @@ const Header: React.FC = () => {
           },
         }}
       >
-        <Box sx={{ width: 250 }}>
+        <Box sx={{ width: 250, mt: 2 }}>
           <List>
             {navLinks.map((link) => (
               <ListItem key={link.id} disablePadding>
@@ -141,7 +142,7 @@ const Header: React.FC = () => {
                     primary={link.label}
                     slotProps={{
                       primary: {
-                        sx: { fontWeight: 600, fontSize: "1rem", color: "#fff" },
+                        sx: { fontWeight: 600, fontSize: "1.2rem", color: "#fff" },
                       },
                     }}
                   />
@@ -164,7 +165,7 @@ const Header: React.FC = () => {
                   primary="Fazer Login"
                   slotProps={{
                     primary: {
-                      sx: { fontWeight: 600, fontSize: "1rem", color: "#fff" },
+                      sx: { fontWeight: 600, fontSize: "1.2rem", color: "#fff" },
                     },
                   }}
                 />

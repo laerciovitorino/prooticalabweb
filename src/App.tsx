@@ -8,6 +8,7 @@ import ContactUs from "./sections/ContactUs";
 import theme from "./theme/theme";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import FloatingButtons from "./components/FloatingButtons";
 
 const App: React.FC = () => {
   return (
@@ -21,6 +22,7 @@ const App: React.FC = () => {
           <ContactUs />
         </Box>
         <Footer />
+        <FloatingButtons />
       </Box>
     </ThemeProvider>
   );

@@ -6,11 +6,19 @@ import Slider from "react-slick";
 import essilor from "../assets/logo-essilor.png";
 import hoya from "../assets/logo-hoya.png";
 import transitions from "../assets/logo-transitions.png";
-import younger from "../assets/logo-younger.png";
-import zeiss from "../assets/logo-zeiss.png";
+import lentesProX from "../assets/lentes-pro-x.png";
+import steelBlue from "../assets/steel-blue.png";
+import steelGreen from "../assets/steel-green.png";
 
 const WhoWeAre: React.FC = () => {
-  const images = [essilor, hoya, transitions, younger, zeiss];
+  const images = [
+    essilor,
+    hoya,
+    transitions,
+    lentesProX,
+    steelBlue,
+    steelGreen,
+  ];
 
   const settings = {
     dots: false,
@@ -27,11 +35,11 @@ const WhoWeAre: React.FC = () => {
     arrows: false, // hide arrows for a clean look
     responsive: [
       {
-        breakpoint: 900,    // tablets
+        breakpoint: 900, // tablets
         settings: { slidesToShow: 2 },
       },
       {
-        breakpoint: 600,    // mobile
+        breakpoint: 600, // mobile
         settings: { slidesToShow: 1 },
       },
     ],
@@ -41,7 +49,7 @@ const WhoWeAre: React.FC = () => {
     <Box
       id="who-we-are"
       sx={{
-        minHeight: { xs: "60dvh", sm: "80dvh", md: "90dvh" },
+        minHeight: { xs: "60dvh", sm: "70dvh", md: "70dvh" },
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
@@ -53,34 +61,44 @@ const WhoWeAre: React.FC = () => {
     >
       <Typography
         variant="h4"
-        sx={{ mb: 4, textAlign: "center", fontWeight: "light" }}
+        sx={{
+          mb: { xs: 4, md: 6 },
+          mt: { xs: 16, md: 14 },
+          textAlign: "center",
+          fontWeight: "light",
+          fontSize: { xs: "1.7rem", md: "2.3rem" },
+        }}
         gutterBottom
       >
         Quem somos
       </Typography>
-      <Typography variant="body2" sx={{ maxWidth: 700 }}>
+      <Typography sx={{ maxWidth: 1000, fontSize: { xs: "1.1rem", md: "1.4rem" } }}>
         Nosso laboratório é especializado no fornecimento de lentes para óculos
         em geral, atuando como representante oficial de marcas renomadas, como
-        Zeiss, Transitions e outras referências mundiais em qualidade óptica.
-        Trabalhamos com o compromisso de oferecer sempre tecnologia de ponta e
-        soluções inovadoras para garantir a melhor experiência visual. Além
-        disso, contamos com uma equipe altamente qualificada, formada por
-        profissionais experientes e dedicados, que acompanham todo o processo
-        com rigor técnico e atenção aos detalhes. Nosso objetivo é proporcionar
-        confiança, precisão e excelência em cada lente produzida, assegurando a
-        satisfação e o bem-estar visual de nossos clientes.
+        Pro-X, Steel Blue, Steel Green, Transitions e outras referências
+        mundiais em qualidade óptica. Trabalhamos com o compromisso de oferecer
+        sempre tecnologia de ponta e soluções inovadoras para garantir a melhor
+        experiência visual. Além disso, contamos com uma equipe altamente
+        qualificada, formada por profissionais experientes e dedicados, que
+        acompanham todo o processo com rigor técnico e atenção aos detalhes.
+        Nosso objetivo é proporcionar confiança, precisão e excelência em cada
+        lente produzida, assegurando a satisfação e o bem-estar visual de nossos
+        clientes.
       </Typography>
-      <Box sx={{ width: { xs: "100%", md: "60%" }, mt: 6 }}>
+      <Box sx={{ width: { xs: "100%", md: "60%" }, mt: { xs: 4, md: 10 } }}>
         <Slider {...settings}>
           {images.map((img, index) => (
-            <Box key={index} sx={{ px: 2 }}>
+            <Box
+              key={index}
+              sx={{ px: 2, mt: { xs: 4, md: 0 }, mb: { xs: 6, md: 8 } }}
+            >
               <Box
                 component="img"
                 src={img}
                 alt={`Slide ${index + 1}`}
                 sx={{
                   width: { xs: "100%", sm: "80%", md: "100%" },
-                  height: { xs: 90, sm: 60, md: 80 },
+                  height: { xs: 70, sm: 60, md: 80 },
                   objectFit: "contain",
                   borderRadius: 2,
                 }}
