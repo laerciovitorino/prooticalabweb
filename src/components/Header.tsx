@@ -12,12 +12,19 @@ import {
   Box,
   useTheme,
   useMediaQuery,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Stack,
+  Typography,
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import { Link } from "react-scroll";
 
 const Header: React.FC = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [loginDialogOpen, setLoginDialogOpen] = useState(false);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm")); // sm = <600px
 
@@ -87,9 +94,6 @@ const Header: React.FC = () => {
               ))}
               <Button
                 component="a"
-                href="https://sysotica.com/login?cliente=40"
-                target="_blank"
-                rel="noopener noreferrer"
                 variant="contained"
                 sx={{
                   ml: 2,
@@ -103,6 +107,7 @@ const Header: React.FC = () => {
                     color: "#fff",
                   },
                 }}
+                onClick={() => setLoginDialogOpen(true)}
               >
                 Fazer Login
               </Button>
@@ -152,9 +157,7 @@ const Header: React.FC = () => {
             <ListItem disablePadding>
               <ListItemButton
                 component="a"
-                href="https://sysotica.com/login?cliente=40"
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => setLoginDialogOpen(true)}
                 sx={{
                   "&:hover": {
                     bgcolor: theme.palette.secondary.light,
@@ -174,6 +177,86 @@ const Header: React.FC = () => {
           </List>
         </Box>
       </Drawer>
+
+      {/* LOGIN CHOICE DIALOG */}
+      <Dialog
+        open={loginDialogOpen}
+        onClose={() => setLoginDialogOpen(false)}
+        PaperProps={{
+          sx: {
+            bgcolor: theme.palette.primary.main,
+            color: "#fff",
+            borderRadius: 3,
+            p: 2,
+            boxShadow: 10,
+          },
+        }}
+      >
+        <DialogTitle sx={{ fontWeight: 700, textAlign: "center", pb: 1 }}>
+          Selecione abaixo o sistema que deseja acessar:
+        </DialogTitle>
+        <DialogContent>
+          <Stack spacing={2} sx={{ mt: 3 }}>
+            <Button
+              variant="contained"
+              href="https://sysotica.com/login?cliente=40"
+              target="_blank"
+              rel="noopener noreferrer"
+              fullWidth
+              sx={{
+                bgcolor: theme.palette.secondary.main,
+                color: "#fff",
+                fontWeight: 600,
+                fontSize: "1rem",
+                textTransform: "none",
+                padding: 1.5,
+                "&:hover": {
+                  bgcolor: theme.palette.secondary.dark,
+                },
+              }}
+            >
+              Pedido Web PB
+            </Button>
+            <Button
+              variant="contained"
+              href="https://sysotica.com/login?cliente=59"
+              target="_blank"
+              rel="noopener noreferrer"
+              fullWidth
+              sx={{
+                bgcolor: theme.palette.secondary.main,
+                borderColor: "rgba(255,255,255,0.7)",
+                color: "#fff",
+                fontWeight: 600,
+                fontSize: "1rem",
+                textTransform: "none",
+                padding: 1.5,
+                "&:hover": {
+                  bgcolor: theme.palette.secondary.dark,
+                },
+              }}
+            >
+              Pedido Web PE
+            </Button>
+          </Stack>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => setLoginDialogOpen(false)}
+            sx={{
+              color: "#fff",
+              textTransform: "none",
+              fontSize: "1rem",
+              fontWeight: 600,
+              "&:hover": {
+                color: theme.palette.secondary.light,
+              },
+            }}
+          >
+            Fechar
+          </Button>
+        </DialogActions>
+      </Dialog>
     </>
   );
 };
