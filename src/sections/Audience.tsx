@@ -2,7 +2,7 @@ import ChildCareOutlinedIcon from "@mui/icons-material/ChildCareOutlined";
 import FaceOutlinedIcon from "@mui/icons-material/FaceOutlined";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
 import ElderlyOutlinedIcon from "@mui/icons-material/ElderlyOutlined";
-import logo from "../assets/logo-pro-otica.png";
+import logo from "../assets/logo-pro-otica.webp";
 
 const audiences = [
   { title: "Crianças", icon: ChildCareOutlinedIcon },
@@ -24,7 +24,7 @@ export default function Audience() {
           </ul>
         </div>
         <div className="audience-brand">
-          <img src={logo} alt="Pró-Ótica Produtos Ópticos" loading="lazy" />
+          <img src={logo} alt="Pró-Ótica Produtos Ópticos" loading="lazy" width={640} height={410} style={{ height: "auto" }} decoding="async" />
           <p>Sua visão em boas mãos!</p>
           <span aria-hidden="true" />
         </div>

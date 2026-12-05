@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Button, Chip } from "@mui/material";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
@@ -26,13 +26,18 @@ function getOpenStatus(now = new Date()) {
   return { open: isOpen, timeText };
 }
 
-export default function ContactUs() {
-  const [status, setStatus] = useState(() => getOpenStatus());
+function subscribeToClock(onChange: () => void) {
+  const timer = window.setInterval(onChange, 30_000);
+  return () => window.clearInterval(timer);
+}
 
-  useEffect(() => {
-    const timer = window.setInterval(() => setStatus(getOpenStatus()), 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
+const getClockSnapshot = () => Math.floor(Date.now() / 30_000);
+const getServerClockSnapshot = () => null;
+
+export default function ContactUs() {
+  const clock = useSyncExternalStore<number | null>(subscribeToClock, getClockSnapshot, getServerClockSnapshot);
+  const status = clock === null ? null : getOpenStatus();
+
 
   return (
     <section id="contact-us" className="contact dark-section" aria-labelledby="contact-title">
@@ -53,7 +58,7 @@ export default function ContactUs() {
           <div className="contact-row">
             <AccessTimeOutlinedIcon />
             <div><strong>Horário de atendimento</strong><span>Segunda a sexta: 7:30 – 17:30</span><span>Sábado: 7:30 – 11:00</span><span>Domingo: Fechado</span>
-              <Chip size="small" sx={{ mt: 1, maxWidth: "100%", fontWeight: 600 }} color={status.open ? "success" : "default"} label={`${status.open ? "Aberto" : "Fechado"} – ${status.timeText}`} />
+              <Chip size="small" sx={{ mt: 1, maxWidth: "100%", fontWeight: 600 }} color={status?.open ? "success" : "default"} label={status ? `${status.open ? "Aberto" : "Fechado"} – ${status.timeText}` : "Consulte os horários acima"} />
               <small className="schedule-note">Horário regular de Campina Grande. Feriados podem variar.</small>
             </div>
           </div>

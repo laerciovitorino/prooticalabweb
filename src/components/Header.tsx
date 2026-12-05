@@ -3,7 +3,8 @@ import { Button, Drawer, IconButton, List, ListItemButton, ListItemText } from "
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import LoginIcon from "@mui/icons-material/Login";
-import proXLogo from "../assets/lentes-pro-x.png";
+import proXLogo from "../assets/lentes-pro-x.webp";
+import oticaLogo from "../assets/logo-pro-otica.webp";
 import { LOGIN_URL, NAV_LINKS } from "../constants/links";
 
 export default function Header() {
@@ -12,9 +13,9 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <a className="brand-lockup" href="#hero" aria-label="Pró-Ótica e PRO-X — início">
-          <img className="brand-prox" src={proXLogo} alt="Lente PRO-X" />
+          <img className="brand-prox" src={proXLogo} alt="Lente PRO-X" width={640} height={408} />
           <span className="brand-divider" aria-hidden="true" />
-          <img className="brand-otica" src="/logo-pro-otica.png" alt="Pró-Ótica Produtos Ópticos" />
+          <img className="brand-otica" src={oticaLogo} alt="Pró-Ótica Produtos Ópticos" width={640} height={410} />
         </a>
         <nav className="desktop-nav" aria-label="Navegação principal">
           {NAV_LINKS.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
@@ -29,7 +30,6 @@ export default function Header() {
             {NAV_LINKS.map(({ label, href }) => (
               <ListItemButton key={href} component="a" href={href} onClick={() => setOpen(false)}><ListItemText primary={label} /></ListItemButton>
             ))}
-            <ListItemButton component="a" href={LOGIN_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><ListItemText primary="Fazer Login" /></ListItemButton>
           </List>
         </Drawer>
       </div>

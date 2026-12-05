@@ -1,9 +1,9 @@
-import essilor from "../assets/logo-essilor.png";
-import hoya from "../assets/logo-hoya.png";
-import transitions from "../assets/logo-transitions.png";
-import proX from "../assets/lentes-pro-x.png";
-import steelBlue from "../assets/steel-blue.png";
-import steelGreen from "../assets/steel-green.png";
+import essilor from "../assets/logo-essilor.webp";
+import hoya from "../assets/logo-hoya.webp";
+import transitions from "../assets/logo-transitions.webp";
+import proX from "../assets/lentes-pro-x.webp";
+import steelBlue from "../assets/steel-blue.webp";
+import steelGreen from "../assets/steel-green.webp";
 
 const brands = [
   { name: "Essilor", image: essilor },
@@ -30,7 +30,7 @@ export default function WhoWeAre() {
         </div>
         <div className="brands-heading">Marcas com as quais trabalhamos</div>
         <ul className="brands-grid">
-          {brands.map(brand => <li key={brand.name}><img src={brand.image} alt={brand.name} loading="lazy" /></li>)}
+          {brands.map(brand => <li key={brand.name}><img src={brand.image} alt={brand.name} loading="lazy" decoding="async" /></li>)}
         </ul>
       </div>
     </section>
