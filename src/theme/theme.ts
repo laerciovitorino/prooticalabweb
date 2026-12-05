@@ -1,87 +1,28 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
   palette: {
-    primary: {
-      main: '#8ec6fdff',
-    },
-    secondary: {
-      main: '#0016dcff',
-    },
-    background: {
-      default: '#f5f5f5',
-    },
-    text: {
-      primary: '#000',
-      secondary: '#555',
-    },
+    mode: "light",
+    primary: { main: "#0079c8", dark: "#00569a", contrastText: "#fff" },
+    secondary: { main: "#06305d", contrastText: "#fff" },
+    background: { default: "#fff", paper: "#fff" },
+    text: { primary: "#09254b", secondary: "#465e76" },
   },
   typography: {
-    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-    h1: {
-      fontSize: '2.125rem',
-      fontWeight: 500,
-      lineHeight: 1.235,
-    },
-    h2: {
-      fontSize: '1.5rem',
-      fontWeight: 500,
-      lineHeight: 1.334,
-    },
-    h3: {
-      fontSize: '1.3125rem',
-      fontWeight: 500,
-      lineHeight: 1.43,
-    },
-    body1: {
-      fontSize: '1rem',
-      fontWeight: 400,
-      lineHeight: 1.5,
-    },
-    body2: {
-      fontSize: '0.875rem',
-      fontWeight: 400,
-      lineHeight: 1.43,
-    },
+    fontFamily: '"Inter", "Segoe UI", Arial, sans-serif',
+    h1: { fontWeight: 800, lineHeight: 1.05 },
+    h2: { fontWeight: 800, lineHeight: 1.12 },
+    h3: { fontWeight: 700 },
+    button: { fontWeight: 700, textTransform: "none" },
   },
+  shape: { borderRadius: 12 },
   components: {
     MuiButton: {
-      styleOverrides: {
-        root: {
-          textTransform: 'none',
-          borderRadius: 4,
-          padding: '6px 16px',
-          fontSize: '0.875rem',
-          fontWeight: 500,
-        },
-      },
+      defaultProps: { disableElevation: true },
+      styleOverrides: { root: { borderRadius: 999, padding: "11px 22px", minHeight: 44 } },
     },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: 8,
-          boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-          padding: '16px',
-        },
-      },
-    },
-    MuiTextField: {
-      styleOverrides: {
-        root: {
-          margin: '8px 0',
-          '& .MuiInputBase-root': {
-            borderRadius: 4,
-            backgroundColor: '#fff',
-            '&:hover': {
-              backgroundColor: '#f0f0f0',
-            },
-            '&.Mui-focused': {
-              backgroundColor: '#fff',
-              boxShadow: '0 0 0 2px rgba(25, 118, 210, 0.2)',
-            },
-          },
-        },
-      },
+    MuiCssBaseline: {
+      styleOverrides: { "a:focus-visible, button:focus-visible": { outline: "3px solid #e69a00", outlineOffset: 4 } },
     },
   },
 });

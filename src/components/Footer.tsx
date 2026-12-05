@@ -1,42 +1,16 @@
-import {
-  Box,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
-import Grid from "@mui/material/Grid";
+import { LOGIN_URL, NAV_LINKS } from "../constants/links";
 
-const Footer = () => {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
+export default function Footer() {
   return (
-    <Box
-      component="footer"
-      sx={{
-        mt: "auto",
-        py: 3,
-        px: 2,
-        borderTop: "1px solid #ddd",
-        bgcolor: "background.paper",
-      }}
-    >
-      <Grid
-        container
-        alignItems="center"
-        justifyContent="space-between"
-        sx={{ textAlign: "center" }}
-      >
-        {/* Left Side: Company Info */}
-        <Grid size={12}>
-          <Typography variant={isMobile ? "body2" : "h6"} color="text.secondary">
-            © {new Date().getFullYear()} Pró-ótica Produtos Ópticos. Todos os
-            direitos reservados.
-          </Typography>
-        </Grid>
-      </Grid>
-    </Box>
+    <footer className="footer">
+      <div className="container footer-inner">
+        <div><strong>Pró-Ótica</strong><span>Produtos Ópticos</span></div>
+        <nav aria-label="Navegação do rodapé">
+          {NAV_LINKS.slice(1).map(({ label, href }) => <a key={href} href={href}>{label}</a>)}
+          <a href={LOGIN_URL} target="_blank" rel="noopener noreferrer">Fazer Login</a>
+        </nav>
+        <p>© {new Date().getFullYear()} Pró-Ótica Produtos Ópticos. Todos os direitos reservados.</p>
+      </div>
+    </footer>
   );
-};
-
-export default Footer;
+}
