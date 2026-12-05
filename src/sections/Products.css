@@ -1,0 +1,35 @@
+/* Overrides scoped to #products; other sections retain their original styles. */
+#products .audience-products-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+#products .audience-products-grid .product-card > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+#products .audience-products-grid .product-content {
+  padding: 20px;
+}
+
+#products .audience-products-grid .product-content h3 {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 1000px) {
+  #products .audience-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  #products .audience-products-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
